@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor | Real-Time Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <header class="dashboard-header">
+            <div class="brand">
+                <h1>System Monitor</h1>
+                <p class="subtitle">Industrial Real-Time Analytics</p>
+            </div>
+            <div class="controls">
+                <button id="toggle-btn" class="btn primary">Pause Monitoring</button>
+                <div class="last-updated">
+                    Last Updated: <span id="timestamp">--:--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Temperature Card -->
+            <div class="monitor-card" id="temp-card" data-status="normal">
+                <div class="card-header">
+                    <div class="icon-box">🌡️</div>
+                    <h3>Temperature</h3>
+                </div>
+                <div class="card-body">
+                    <div class="value-display">
+                        <span id="temp-value" class="value">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="trend" id="temp-trend">--</div>
+                </div>
+                <div class="card-footer">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="temp-status-text" class="status-text">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pressure Card -->
+            <div class="monitor-card" id="pressure-card" data-status="normal">
+                <div class="card-header">
+                    <div class="icon-box">⏲️</div>
+                    <h3>Pressure</h3>
+                </div>
+                <div class="card-body">
+                    <div class="value-display">
+                        <span id="pressure-value" class="value">--</span>
+                        <span class="unit">bar</span>
+                    </div>
+                    <div class="trend" id="pressure-trend">--</div>
+                </div>
+                <div class="card-footer">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="pressure-status-text" class="status-text">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flow Card -->
+            <div class="monitor-card" id="flow-card" data-status="normal">
+                <div class="card-header">
+                    <div class="icon-box">🌊</div>
+                    <h3>Flow Rate</h3>
+                </div>
+                <div class="card-body">
+                    <div class="value-display">
+                        <span id="flow-value" class="value">--</span>
+                        <span class="unit">L/s</span>
+                    </div>
+                    <div class="trend" id="flow-trend">--</div>
+                </div>
+                <div class="card-footer">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="flow-status-text" class="status-text">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
